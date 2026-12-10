@@ -19,6 +19,7 @@ import { useParametro } from '../../hooks/useParametro'
 import { useConfirmacao } from '../../hooks/useConfirmacao'
 import { Vazio } from '../../components/ui/Vazio'
 import { FichaFornecedor } from './FichaFornecedor'
+import './Fornecedores.css'
 
 const VAZIO = { nome_produtor: '', nome_propriedade: '', municipio: '', uf: '', telefones: [''] }
 
@@ -81,7 +82,7 @@ function ListaFornecedores() {
     { titulo: 'Propriedade', valor: x => x.nome_propriedade },
     { titulo: 'Município', valor: x => `${x.municipio}/${x.uf}` },
     { titulo: 'Telefones', valor: x => x.telefones.join(' · ') || '—' },
-    { titulo: 'Animais comprados', valor: x => plural(x.animais, 'animal', 'animais'), alinhar: 'direita' },
+    { titulo: 'Animais comprados', valor: x => plural(x.animais, 'animal', 'animais') },
   ]
   if (pode('fornecedores.editar') || pode('fornecedores.excluir')) {
     colunas.push({ titulo: 'Ações', alinhar: 'direita', valor: x => <div className="acoes-linha">
@@ -124,7 +125,7 @@ function ListaFornecedores() {
       </div>
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de fornecedores">
+    <section className="content-card fornecedores-lista" aria-label="Lista de fornecedores">
       <div className="cadastro-filtros-linha">
         <CampoBusca valor={busca} onChange={setBusca} placeholder="Produtor, cidade ou telefone" />
       </div>

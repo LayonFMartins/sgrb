@@ -203,9 +203,9 @@ const colunasCarencia: Coluna<Carencia>[] = [
   { titulo: 'Brinco', valor: c => <LinkAnimal brinco={c.brinco} />, csv: c => c.brinco },
   { titulo: 'Produto', valor: c => c.produto },
   { titulo: 'Aplicado em', valor: c => formatarData(c.data_aplicacao), csv: c => c.data_aplicacao },
-  { titulo: 'Carência', valor: c => plural(c.carencia_dias, 'dia', 'dias'), alinhar: 'direita', csv: c => c.carencia_dias },
+  { titulo: 'Carência', valor: c => plural(c.carencia_dias, 'dia', 'dias'), csv: c => c.carencia_dias },
   { titulo: 'Liberado para abate em', valor: c => <strong>{formatarData(c.data_liberacao)}</strong>, csv: c => c.data_liberacao },
-  { titulo: 'Faltam', valor: c => <span className="etiqueta etiqueta--alerta">{plural(c.dias_restantes, 'dia', 'dias')}</span>, csv: c => c.dias_restantes },
+  { titulo: 'Faltam', valor: c => <span className="etiqueta etiqueta--alerta">{plural(c.dias_restantes, 'dia', 'dias')}</span>, alinhar: 'direita', csv: c => c.dias_restantes },
 ]
 
 function CarenciaAba() {
@@ -283,7 +283,7 @@ const colunasRastreio: Coluna<Rastreio>[] = [
   { titulo: 'Brinco', valor: r => <LinkAnimal brinco={r.brinco} />, csv: r => r.brinco },
   { titulo: 'Raça', valor: r => r.raca },
   { titulo: 'Aplicação', valor: r => <span className="sem-quebra">{formatarData(r.data_aplicacao)} · {r.num_dose}ª dose</span>, csv: r => r.data_aplicacao },
-  { titulo: 'Dose', valor: r => r.num_dose, alinhar: 'direita' },
+  { titulo: 'Dose', valor: r => r.num_dose },
   { titulo: 'Responsável', valor: r => r.responsavel },
   { titulo: 'Situação', valor: r => situacaoEtiqueta(r.situacao), csv: r => r.situacao },
   { titulo: 'Onde está', valor: r => onde(r), csv: r => ondeTexto(r) },
@@ -347,7 +347,7 @@ function ListaLotes({ lotes, onEscolher }: { lotes: Lote[]; onEscolher: (lote: s
   const colunas: Coluna<Lote>[] = [
     { titulo: 'Lote', valor: l => <button type="button" className="link-botao" onClick={() => onEscolher(l.lote)}>{l.lote}</button> },
     { titulo: 'Produto', valor: l => l.produto },
-    { titulo: 'Animais', valor: l => l.animais, alinhar: 'direita' },
+    { titulo: 'Animais', valor: l => l.animais },
     { titulo: 'Aplicações', valor: l => l.primeira_aplicacao === l.ultima_aplicacao
       ? formatarData(l.primeira_aplicacao)
       : `${formatarData(l.primeira_aplicacao)} a ${formatarData(l.ultima_aplicacao)}` },
@@ -423,14 +423,14 @@ const colunasVendas: Coluna<ResultadoVenda>[] = [
   { titulo: 'Animal', valor: v => <Celula className="celula-dupla--animal" principal={<LinkAnimal brinco={v.brinco} />}
     detalhe={`${v.raca} · ${v.fornecedor ?? semCompra(v).toLocaleLowerCase('pt-BR')}`} /> },
   { titulo: 'Venda', valor: v => <Celula className="celula-dupla--venda" principal={formatarData(v.data_venda)} detalhe={v.comprador} /> },
-  { titulo: 'Na fazenda', alinhar: 'direita', valor: v => <Celula principal={tempo(v.dias_na_fazenda)}
+  { titulo: 'Na fazenda', valor: v => <Celula principal={tempo(v.dias_na_fazenda)}
     detalhe={v.ganho_kg === null ? 'sem pesagem de entrada' : `ganhou ${kg(v.ganho_kg)}`} /> },
-  { titulo: 'Custo', alinhar: 'direita', valor: v => v.valor_compra === null
+  { titulo: 'Custo', valor: v => v.valor_compra === null
     ? <span className="texto-secundario">{semCompra(v)}</span>
     : real(v.valor_compra) },
-  { titulo: 'Receita', alinhar: 'direita', valor: v => <Celula principal={real(v.valor_venda)}
+  { titulo: 'Receita', valor: v => <Celula principal={real(v.valor_venda)}
     detalhe={<>{kg(v.peso_saida)}<br />{real(v.valor_por_kg)}/kg</>} /> },
-  { titulo: 'Margem bruta', alinhar: 'direita', valor: v => {
+  { titulo: 'Margem bruta', valor: v => {
     const pct = margemPct(v)
     return <Celula principal={<strong className={v.margem_bruta < 0 ? 'valor-negativo' : 'valor-positivo'}>{real(v.margem_bruta)}</strong>}
       detalhe={pct === null ? 'sem custo de compra' : `${pct >= 0 ? '+' : ''}${formatarNumero(pct, 1)}% sobre a compra`} />

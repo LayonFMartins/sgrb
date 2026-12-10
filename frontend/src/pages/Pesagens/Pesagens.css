@@ -8,3 +8,26 @@
 .pesagem-animal__info { display: grid; gap: 4px; align-self: center; font-size: 14px; }
 .pesagem-animal__info .etiqueta { width: fit-content; }
 @media (max-width: 700px) { .pesagem-animal { grid-template-columns: 1fr auto; } .pesagem-animal__info { grid-column: 1 / -1; } }
+
+.pesagens-painel { container-type: inline-size; container-name: pesagens-painel; }
+
+@media screen {
+  @container pesagens-painel (max-width: 1000px) {
+    .pesagens-painel .cadastro-busca { flex: 1 1 340px; }
+    .pesagens-painel .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .pesagens-painel .tabela,
+    .pesagens-painel .tabela tbody,
+    .pesagens-painel .tabela tr,
+    .pesagens-painel .tabela td { display: block; width: 100%; }
+    .pesagens-painel .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pesagens-painel .tabela tbody { display: grid; gap: 12px; }
+    .pesagens-painel .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .pesagens-painel .tabela tbody tr:hover { background: var(--color-surface); }
+    .pesagens-painel .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .pesagens-painel .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 45%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .pesagens-painel .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .pesagens-painel .tabela td:first-child::before,
+    .pesagens-painel .tabela td.tabela__acoes::before { display: none; }
+    .pesagens-painel .tabela td.tabela__acoes { justify-content: flex-end; padding-bottom: 12px; }
+  }
+}

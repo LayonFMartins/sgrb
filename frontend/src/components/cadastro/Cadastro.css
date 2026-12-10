@@ -33,6 +33,13 @@
 .cadastro-filtros { margin-bottom: 16px; }
 
 .acoes-linha { display: flex; gap: 6px; justify-content: flex-end; }
+/* Laterais iguais mantêm a quantidade no centro da tabela de raças. */
+@media (min-width: 701px) {
+  .racas-lista .tabela:has(th:nth-child(3)) { table-layout: fixed; }
+  .racas-lista .tabela:has(th:nth-child(3)) th:first-child,
+  .racas-lista .tabela:has(th:nth-child(3)) th:last-child { width: 40%; }
+  .racas-lista .tabela:has(th:nth-child(3)) th:nth-child(2) { width: 20%; }
+}
 .acao-linha { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--color-surface); color: var(--color-primary); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .acao-linha:hover:not(:disabled) { background: var(--sidebar-hover); }
 .acao-linha:disabled { opacity: .55; }

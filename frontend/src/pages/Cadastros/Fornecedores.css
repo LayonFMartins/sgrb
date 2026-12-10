@@ -1,0 +1,23 @@
+.fornecedores-lista { container-type: inline-size; container-name: fornecedores-lista; }
+
+@media screen {
+  @container fornecedores-lista (max-width: 1000px) {
+    .fornecedores-lista .cadastro-busca { flex: 1 1 340px; }
+    .fornecedores-lista .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .fornecedores-lista .tabela,
+    .fornecedores-lista .tabela tbody,
+    .fornecedores-lista .tabela tr,
+    .fornecedores-lista .tabela td { display: block; width: 100%; }
+    .fornecedores-lista .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fornecedores-lista .tabela tbody { display: grid; gap: 12px; }
+    .fornecedores-lista .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .fornecedores-lista .tabela tbody tr:hover { background: var(--color-surface); }
+    .fornecedores-lista .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .fornecedores-lista .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 45%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .fornecedores-lista .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .fornecedores-lista .tabela td:first-child::before,
+    .fornecedores-lista .tabela td.tabela__acoes::before { display: none; }
+    .fornecedores-lista .tabela td.tabela__acoes { justify-content: flex-end; padding-bottom: 12px; }
+    .fornecedores-lista .acoes-linha { flex-wrap: wrap; }
+  }
+}

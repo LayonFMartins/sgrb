@@ -4,7 +4,9 @@
 /* Título clicável para ordenar (o th continua com o mesmo visual) */
 .tabela th[aria-sort] { padding: 0; }
 .tabela__ordenar { display: inline-flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.tabela--direita .tabela__ordenar { justify-content: flex-end; }
+/* Nas colunas numéricas, o ícone fica antes do título para manter
+   o texto do cabeçalho e os valores alinhados pela mesma borda direita. */
+.tabela--direita .tabela__ordenar { flex-direction: row-reverse; justify-content: flex-start; }
 .tabela__ordenar svg { flex-shrink: 0; opacity: .45; }
 .tabela__ordenar:hover { color: var(--color-primary); }
 .tabela__ordenar:hover svg, .tabela__ordenar--ativa svg { opacity: 1; }
@@ -13,6 +15,8 @@
 .tabela td { padding: 12px 14px; border-top: 1px solid var(--border-default); vertical-align: middle; }
 .tabela tbody tr:hover { background: var(--row-hover); }
 .tabela .tabela--direita { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela .tabela--centro { text-align: center; font-variant-numeric: tabular-nums; }
+.tabela--centro .tabela__ordenar { justify-content: center; }
 .tabela-vazia { padding: 20px; border: 1px dashed var(--border-default); border-radius: var(--radius-control); color: var(--color-text-secondary); text-align: center; }
 
 .etiqueta { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }

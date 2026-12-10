@@ -18,6 +18,7 @@ import { useParametro } from '../../hooks/useParametro'
 import { useConfirmacao } from '../../hooks/useConfirmacao'
 import { Vazio } from '../../components/ui/Vazio'
 import { FichaPiquete } from './FichaPiquete'
+import './Piquetes.css'
 
 const VAZIO = { nome: '', area_ha: '', capacidade_max: '', descanso_min_dias: '' }
 
@@ -111,7 +112,7 @@ function ListaPiquetes() {
         onChange={e => form.alterar('descanso_min_dias', e.target.value)} />
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de piquetes">
+    <section className="content-card piquetes-lista" aria-label="Lista de piquetes">
       <div className="cadastro-filtros-linha">
         <CampoBusca valor={busca} onChange={setBusca} placeholder="Nome ou situação (ex.: Em descanso)" />
       </div>
