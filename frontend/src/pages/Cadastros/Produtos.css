@@ -1,0 +1,27 @@
+.produtos-lista { container-type: inline-size; container-name: produtos-lista; }
+
+/* Usa o espaço real da lista, inclusive com o menu lateral aberto ou zoom. */
+@media screen {
+  @container produtos-lista (max-width: 1000px) {
+    .produtos-lista .cadastro-filtros-linha { align-items: stretch; }
+    .produtos-lista .cadastro-busca { flex: 1 1 300px; }
+    .produtos-lista .cadastro-filtros-linha .seletor { flex-wrap: wrap; align-self: end; overflow: visible; }
+    .produtos-lista .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .produtos-lista .tabela,
+    .produtos-lista .tabela tbody,
+    .produtos-lista .tabela tr,
+    .produtos-lista .tabela td { display: block; width: 100%; }
+    .produtos-lista .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .produtos-lista .tabela tbody { display: grid; gap: 12px; }
+    .produtos-lista .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .produtos-lista .tabela tbody tr:hover { background: var(--color-surface); }
+    .produtos-lista .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); white-space: normal; overflow-wrap: anywhere; }
+    .produtos-lista .tabela td:not(.tabela__acoes) { text-align: left; }
+    .produtos-lista .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 45%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .produtos-lista .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .produtos-lista .tabela td:first-child::before,
+    .produtos-lista .tabela td.tabela__acoes::before { display: none; }
+    .produtos-lista .tabela td.tabela__acoes { justify-content: flex-end; padding-bottom: 12px; }
+    .produtos-lista .acoes-linha { flex-wrap: wrap; }
+  }
+}

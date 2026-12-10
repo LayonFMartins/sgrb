@@ -3,6 +3,32 @@
 .animais-filtros { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; }
 .animais-busca { flex: 0 1 340px; }
 
+.animais-lista { container-type: inline-size; container-name: animais-lista; }
+
+@media screen {
+  @container animais-lista (max-width: 1000px) {
+    .animais-lista .animais-busca { flex: 1 1 300px; }
+    .animais-lista .seletor { max-width: 100%; flex-wrap: wrap; }
+    .animais-lista .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .animais-lista .tabela,
+    .animais-lista .tabela tbody,
+    .animais-lista .tabela tr,
+    .animais-lista .tabela td { display: block; width: 100%; }
+    .animais-lista .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .animais-lista .tabela tbody { display: grid; gap: 12px; }
+    .animais-lista .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .animais-lista .tabela tbody tr:hover { background: var(--color-surface); }
+    .animais-lista .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .animais-lista .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 45%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .animais-lista .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .animais-lista .tabela td:first-child::before,
+    .animais-lista .tabela td.tabela__acoes::before { display: none; }
+    .animais-lista .tabela td.tabela__acoes { justify-content: flex-end; padding-bottom: 12px; }
+    .animais-lista .acoes-linha { flex-wrap: wrap; }
+    .animais-lista .sem-quebra { min-width: 0; white-space: normal; }
+  }
+}
+
 /* .seletor vem de Relatorios.css */
 .seletor__qtd { margin-left: 4px; font-weight: 400; font-variant-numeric: tabular-nums; }
 

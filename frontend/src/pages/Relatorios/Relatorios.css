@@ -7,6 +7,7 @@
 .consulta__descricao { display: grid; gap: 6px; }
 .consulta__descricao h2 { font-size: 18px; }
 .consulta__descricao p { max-width: 75ch; font-size: 14px; }
+.consulta .tabela td { vertical-align: top; }
 
 .seletor { display: inline-flex; width: fit-content; padding: 3px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-background); font-family: var(--font-functional); }
 .seletor__botao { padding: 7px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--color-text-secondary); font-size: 13px; font-weight: 600; }
