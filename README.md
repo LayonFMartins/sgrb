@@ -7,7 +7,7 @@
 | Arthur Ramiro Martins | 24.1.8192 |
 | Heitor Barros Alves | 25.1.8111 |
 | Layon Fonseca Martins | 24.2.8124 |
-| Luís _(sobrenome)_ | _(matrícula)_ |
+| Luís Otávio Correa Sabino | 25.1.8116 |
 
 - **Sistema no ar:** https://sgrb.vercel.app
 - **Usuários de teste** (senha `sgrb123`): `proprietario@example.com` (proprietário) e `ana@example.com` (funcionária)
