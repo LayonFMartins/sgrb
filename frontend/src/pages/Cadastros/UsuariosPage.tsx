@@ -15,6 +15,7 @@ import { enviar } from '../../utils/enviar'
 import { useParametro } from '../../hooks/useParametro'
 import { useConfirmacao } from '../../hooks/useConfirmacao'
 import { Vazio } from '../../components/ui/Vazio'
+import './Usuarios.css'
 
 const VAZIO = { nome: '', funcao: '', tipo: 'FUNCIONARIO', acesso: false, email: '', senha: '' }
 
@@ -119,7 +120,7 @@ export function UsuariosPage() {
       </p>}
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de usuários">
+    <section className="content-card usuarios-lista" aria-label="Lista de usuários">
       <div className="cadastro-filtros-linha">
         <CampoBusca valor={busca} onChange={setBusca} placeholder="Nome, função, perfil ou situação" />
       </div>

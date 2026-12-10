@@ -26,3 +26,29 @@
 
 /* Número da GTA numa linha só na lista */
 .vendas-painel .link-animal { white-space: nowrap; }
+
+.vendas-painel { container-type: inline-size; container-name: vendas-painel; }
+
+@media screen {
+  @container vendas-painel (max-width: 1000px) {
+    .vendas-painel .cadastro-busca { flex: 1 1 300px; }
+    .vendas-painel .cadastro-filtros-linha .seletor { flex-wrap: wrap; overflow: visible; }
+    .vendas-painel .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .vendas-painel .tabela,
+    .vendas-painel .tabela tbody,
+    .vendas-painel .tabela tr,
+    .vendas-painel .tabela td { display: block; width: 100%; }
+    .vendas-painel .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .vendas-painel .tabela tbody { display: grid; gap: 12px; }
+    .vendas-painel .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .vendas-painel .tabela tbody tr:hover { background: var(--color-surface); }
+    .vendas-painel .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .vendas-painel .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 45%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .vendas-painel .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .vendas-painel .tabela td:first-child::before,
+    .vendas-painel .tabela td.tabela__acoes::before { display: none; }
+    .vendas-painel .tabela td.tabela__acoes { justify-content: flex-end; padding-bottom: 12px; }
+    .vendas-painel .link-animal,
+    .vendas-painel .etiqueta { min-width: 0; white-space: normal; }
+  }
+}

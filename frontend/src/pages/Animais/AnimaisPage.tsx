@@ -155,7 +155,7 @@ function ListaAnimais() {
       </p>
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de animais">
+    <section className="content-card animais-lista" aria-label="Lista de animais">
       <div className="animais-filtros">
         <div className="seletor" role="group" aria-label="Filtrar por situação">
           {FILTROS.map(s => <button key={s.id} type="button" aria-pressed={filtro === s.id}

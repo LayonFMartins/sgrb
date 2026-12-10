@@ -7,7 +7,7 @@ type ValorOrdem = string | number | null | undefined
 export interface Coluna<T> {
   titulo: string
   valor: (linha: T) => ReactNode
-  alinhar?: 'esquerda' | 'direita'
+  alinhar?: 'esquerda' | 'centro' | 'direita'
   // Valor em texto para exportar (CSV). Sem ele, usa o próprio valor quando é texto ou número.
   csv?: (linha: T) => ValorOrdem
   // Valor usado para ordenar ao clicar no título. Sem ele, usa o csv ou o texto que aparece na célula.
@@ -101,7 +101,7 @@ export function Tabela<T>({ colunas, linhas, chave, vazio, legenda }: {
       <caption className="sr-only">{legenda}</caption>
       <thead><tr>{colunas.map(c => {
         const ativa = ordem?.titulo === c.titulo
-        const classe = c.alinhar === 'direita' ? 'tabela--direita' : undefined
+        const classe = c.alinhar === 'direita' ? 'tabela--direita' : c.alinhar === 'centro' ? 'tabela--centro' : undefined
         if (!ordenavel(c)) return <th key={c.titulo} scope="col" className={classe}>{c.titulo}</th>
         const Icone = !ativa ? ArrowUpDown : ordem.direcao === 'asc' ? ArrowUp : ArrowDown
         return <th key={c.titulo} scope="col" className={classe}
@@ -114,7 +114,7 @@ export function Tabela<T>({ colunas, linhas, chave, vazio, legenda }: {
       })}</tr></thead>
       <tbody>{visiveis.map(({ linha, indice }) => <tr key={chave(linha, indice)}>
         {colunas.map(c => <td key={c.titulo} data-label={c.titulo}
-          className={[c.alinhar === 'direita' && 'tabela--direita', c.titulo === 'Ações' && 'tabela__acoes'].filter(Boolean).join(' ') || undefined}>
+          className={[c.alinhar === 'direita' && 'tabela--direita', c.alinhar === 'centro' && 'tabela--centro', c.titulo === 'Ações' && 'tabela__acoes'].filter(Boolean).join(' ') || undefined}>
           {c.valor(linha)}
         </td>)}
       </tr>)}</tbody>

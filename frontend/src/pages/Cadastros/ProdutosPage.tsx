@@ -17,6 +17,7 @@ import '../Relatorios/Relatorios.css'
 import { useParametro } from '../../hooks/useParametro'
 import { useConfirmacao } from '../../hooks/useConfirmacao'
 import { Vazio } from '../../components/ui/Vazio'
+import './Produtos.css'
 
 const TIPOS: { id: TipoProduto; rotulo: string }[] = [
   { id: 'VACINA', rotulo: 'Vacina' },
@@ -82,13 +83,13 @@ export function ProdutosPage() {
     { titulo: 'Produto', valor: p => <strong>{p.nome}</strong> },
     { titulo: 'Tipo', valor: p => <span className="etiqueta etiqueta--neutra">{nomeTipo(p.tipo)}</span> },
     { titulo: 'Doença alvo', valor: p => p.doenca_alvo },
-    { titulo: 'Doses', valor: p => p.num_doses, alinhar: 'direita' },
+    { titulo: 'Doses', valor: p => p.num_doses },
     { titulo: 'Reforço', valor: p => p.intervalo_reforco_dias ? `a cada ${plural(p.intervalo_reforco_dias, 'dia', 'dias')}` : '—' },
-    { titulo: 'Carência', valor: p => plural(p.carencia_dias, 'dia', 'dias'), alinhar: 'direita' },
-    { titulo: 'Restrição', valor: p => <>
+    { titulo: 'Carência', valor: p => plural(p.carencia_dias, 'dia', 'dias') },
+    { titulo: 'Restrição', valor: p => <span>
       {p.sexo_alvo ? (p.sexo_alvo === 'F' ? 'Fêmeas' : 'Machos') : 'Ambos os sexos'}
       <br /><span className="texto-secundario">{faixaEtaria(p)}</span>
-    </> },
+    </span> },
   ]
   if (pode('produtos.editar') || pode('produtos.excluir')) {
     colunas.push({ titulo: 'Ações', alinhar: 'direita', valor: p => <div className="acoes-linha">
@@ -133,7 +134,7 @@ export function ProdutosPage() {
         placeholder="Sem máximo" onChange={e => form.alterar('idade_max_meses', e.target.value)} />
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de produtos sanitários">
+    <section className="content-card produtos-lista" aria-label="Lista de produtos sanitários">
       <div className="cadastro-filtros-linha">
         <div className="seletor" role="group" aria-label="Filtrar por tipo">
           {[{ id: '' as const, rotulo: 'Todos' }, ...TIPOS].map(t =>

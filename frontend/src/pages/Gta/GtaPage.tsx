@@ -71,7 +71,7 @@ export function GtaPage() {
       <p>Toda entrada e saída de animais da fazenda acompanha uma GTA. As de entrada são registradas na compra e as de saída, na venda.</p>
     </header>
 
-    <section className="content-card" aria-label="Lista de GTAs">
+    <section className="content-card gta-lista" aria-label="Lista de GTAs">
       <div className="gta-filtros">
         <div className="seletor" role="group" aria-label="Filtrar por tipo">
           {FILTROS.map(f => <button key={f.id} type="button" aria-pressed={filtro === f.id}

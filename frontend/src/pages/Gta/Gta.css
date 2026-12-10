@@ -10,3 +10,28 @@
 .gta-brincos__mais { padding: 0; border: 0; background: none; color: var(--color-primary); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 .gta-numero { white-space: nowrap; }
+
+.gta-lista { container-type: inline-size; container-name: gta-lista; }
+
+@media screen {
+  @container gta-lista (max-width: 1000px) {
+    .gta-lista .gta-busca { flex: 1 1 300px; }
+    .gta-lista .seletor { max-width: 100%; flex-wrap: wrap; }
+    .gta-lista .tabela-rolagem { overflow: visible; border: 0; border-radius: 0; background: transparent; }
+    .gta-lista .tabela,
+    .gta-lista .tabela tbody,
+    .gta-lista .tabela tr,
+    .gta-lista .tabela td { display: block; width: 100%; }
+    .gta-lista .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .gta-lista .tabela tbody { display: grid; gap: 12px; }
+    .gta-lista .tabela tbody tr { min-width: 0; padding: 4px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--color-surface); }
+    .gta-lista .tabela tbody tr:hover { background: var(--color-surface); }
+    .gta-lista .tabela td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--divider); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .gta-lista .tabela td::before { content: attr(data-label); flex-shrink: 0; max-width: 35%; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
+    .gta-lista .tabela td:first-child { justify-content: flex-start; padding-top: 12px; border-top: 0; font-size: 16px; }
+    .gta-lista .tabela td:first-child::before { display: none; }
+    .gta-lista .gta-trajeto,
+    .gta-lista .gta-brincos { min-width: 0; flex: 0 1 65%; }
+    .gta-lista .gta-numero { min-width: 0; white-space: normal; }
+  }
+}

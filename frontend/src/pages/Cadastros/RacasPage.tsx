@@ -54,7 +54,7 @@ export function RacasPage() {
 
   const colunas: Coluna<Raca>[] = [
     { titulo: 'Raça', valor: r => <strong>{r.nome}</strong> },
-    { titulo: 'Animais', valor: r => plural(r.animais, 'animal', 'animais'), alinhar: 'direita' },
+    { titulo: 'Animais', valor: r => r.animais, alinhar: 'centro' },
   ]
   if (pode('racas.editar') || pode('racas.excluir')) {
     colunas.push({ titulo: 'Ações', alinhar: 'direita', valor: r => <div className="acoes-linha">
@@ -81,7 +81,7 @@ export function RacasPage() {
         onChange={e => form.alterar('nome', e.target.value)} />
     </FormularioCadastro>}
 
-    <section className="content-card" aria-label="Lista de raças">
+    <section className="content-card racas-lista" aria-label="Lista de raças">
       <div className="cadastro-filtros-linha">
         <CampoBusca valor={busca} onChange={setBusca} placeholder="Nome da raça" />
       </div>
