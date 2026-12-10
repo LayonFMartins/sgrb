@@ -11,7 +11,7 @@
 
 - **Sistema no ar:** https://sgrb.vercel.app
 - **Usuários de teste** (senha `sgrb123`): `proprietario@example.com` (proprietário) e `ana@example.com` (funcionária)
-- **Vídeo de apresentação:** _link do vídeo_
+- **Vídeo de apresentação:** [_link do vídeo_](https://www.youtube.com/watch?v=V0ljXhx9ZfE)
 
 ### Onde está cada parte da entrega
 
