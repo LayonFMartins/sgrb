@@ -1,5 +1,31 @@
 ## Sistema para Gestão e Rastreabilidade de Rebanho Bovino de Corte
 
+**CSI602 – Banco de Dados I · UFOP · 2026**
+
+| Integrante | Matrícula |
+| --- | --- |
+| Arthur Ramiro Martins | 24.1.8192 |
+| Heitor Barros Alves | 25.1.8111 |
+| Layon Fonseca Martins | 24.2.8124 |
+| Luís _(sobrenome)_ | _(matrícula)_ |
+
+- **Sistema no ar:** https://sgrb.vercel.app
+- **Usuários de teste** (senha `sgrb123`): `proprietario@example.com` (proprietário) e `ana@example.com` (funcionária)
+- **Vídeo de apresentação:** _link do vídeo_
+
+### Onde está cada parte da entrega
+
+| Item | Local |
+| --- | --- |
+| Diagrama ER (modelo conceitual, notação de Peter Chen, feito no draw.io) | [`docs/DER.png`](docs/DER.png) |
+| Modelo lógico (mapeamento conceitual-lógico) | [`docs/Modelo_Logico.pdf`](docs/Modelo_Logico.pdf) |
+| Scripts SQL: criação, regras, povoamento e consultas | [`database/`](database/) (`sgrb_completo.sql` = tudo junto) |
+| Testes das regras de negócio no banco | [`database/05_testes_regras.sql`](database/05_testes_regras.sql) |
+| Código da interface (React + TypeScript) | [`frontend/`](frontend/) |
+| Código do servidor (Node.js + Express, SQL puro com `pg`, sem ORM) | [`backend/`](backend/) |
+| Configuração de exemplo (sem segredos) | [`backend/.env.example`](backend/.env.example) |
+
+
 ### Sobre o projeto 
 
 O **SGRB** é um Sistema Web desenvolvido para auxiliar fazendas de pecuária de corte.

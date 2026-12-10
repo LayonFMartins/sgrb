@@ -122,7 +122,7 @@ export function FormVenda({ animais, carencia, origemFazenda, onRegistrada }: {
     if (problema) return
     const quantidade = plural(itens.length, 'animal', 'animais')
     if (!(await confirmar({ titulo: 'Registrar venda?', confirmar: 'Registrar venda',
-      mensagem: `${quantidade} para ${comprador.trim()}, total de ${real(valorTotal)}. Depois de registrada, a venda não pode ser desfeita pela tela.` }))) return
+      mensagem: `${quantidade} para ${comprador.trim()}, total de ${real(valorTotal)}. Se foi engano, o proprietário pode desfazer em Saídas registradas.` }))) return
 
     setSalvando(true)
     const corpo = {

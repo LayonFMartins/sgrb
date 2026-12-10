@@ -78,7 +78,7 @@ export function VendasBaixasPage() {
   return <>
     <header className="page-heading">
       <h1>Vendas e baixas</h1>
-      <p>Saídas do rebanho: vendas (com a GTA de saída) e óbitos. Depois de registrada, a saída não pode ser desfeita pela tela.</p>
+      <p>Saídas do rebanho: vendas (com a GTA de saída) e óbitos. Se uma saída foi lançada por engano, o proprietário pode desfazê-la.</p>
     </header>
 
     <div className="abas vendas-abas" role="tablist" aria-label="Vendas e baixas">
