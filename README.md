@@ -23,7 +23,7 @@
 | Testes das regras de negócio no banco | [`database/05_testes_regras.sql`](database/05_testes_regras.sql) |
 | Código da interface (React + TypeScript) | [`frontend/`](frontend/) |
 | Código do servidor (Node.js + Express, SQL puro com `pg`, sem ORM) | [`backend/`](backend/) |
-| Configuração de exemplo (sem segredos) | [`backend/.env.example`](backend/.env.example) |
+| Configuração de exemplo | [`backend/.env.example`](backend/.env.example) |
 
 
 ### Sobre o projeto 
