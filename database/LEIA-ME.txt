@@ -17,7 +17,7 @@ Usuarios de teste (senha de todos: sgrb123)
   ana@example.com            Ana Paula Ferreira     FUNCIONARIO
   pedro@example.com          Pedro Henrique Lima    FUNCIONARIO (inativo: nao entra)
   Joao e Marcos nao tem login (so aparecem como responsaveis pelos manejos).
-  As senhas estao no banco como hash bcrypt. Troquem antes de publicar o site.
+  As senhas estao no banco como hash bcrypt.
 
 Backup para entrega:
   pg_dump -U postgres -d sgrb -f sgrb_backup.sql
